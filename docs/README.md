@@ -6,7 +6,6 @@
 | [Resolvers](Resolvers.md) | Resolver pipeline, built-in resolvers, resolution contexts |
 | [Diagnostics and constructor tests](Diagnostics.md) | `ObjectCreationException`, `ConstructorTestsAttribute`, `TestGenerationBehavior` |
 | [HTTP](HttpClient.md) | `HttpMessageHandlerExtensions`, `HttpResponseExtensions`, `HttpMessageHandlerWrapper` |
-| [Generated extensions](GeneratedExtensions.md) | Conditional extension signatures, grouped keyed-service overloads, telemetry accessors |
 | [Source generators](SourceGenerators.md) | Conditional options, logging, time, telemetry, keyed services, metrics, HTTP factory extensions |
 
 Overloads are grouped by method. Signatures omit `public` and extension receivers where noted. Examples use application-specific types such as `IStore` and `Store`; replace these with your own types.
