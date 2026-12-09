@@ -36,24 +36,9 @@ Car car = carFactory.Create();
 mocker.GetSubstitute<IEngineProvider>().Received(1).GetEngine();
 ```
 
-## Features
-
-- `CreateInstance<T>()` — constructs `T`, resolving constructor arguments from the container or generating substitutes.
-- `GetSubstitute<T>()` — retrieves (or creates) the substitute used for a service, ready to be configured with `Returns`, `Received`, etc.
-- `Use(...)` / `With(...)` — register explicit instances, factories, or implementation types.
-- `CreateSelfSubstitute<T>()` / `WithSelfSubstitute<T>()` — partial substitutes (`Substitute.ForPartsOf`) so you can test a class while substituting selected virtual members.
-- `Combine(...)` — one substitute instance registered under multiple service types.
-- Built-in resolution of `IEnumerable<T>`, arrays, `Lazy<T>`, `Func<T>`, and `CancellationToken` dependencies.
-- `AsDisposable()` — dispose all disposable instances tracked by the container.
-- Implements `IServiceProvider`.
-
-## Documentation
-
-See the [documentation index](docs/README.md) for all public APIs, with examples and overloads grouped by method.
-
-- [AutoMocker](docs/AutoMocker.md)
-- [Resolvers and contexts](docs/Resolvers.md)
-- [Diagnostics and constructor tests](docs/Diagnostics.md)
+NSubstitute has no `Mock<T>` wrapper, behaviors, or setup expressions, so this package intentionally omits the Moq-specific APIs
+(`Setup`, `Verify`, `MockBehavior`, `DefaultValue`, etc.). Configure and verify substitutes directly using standard NSubstitute syntax
+on the objects returned from `GetSubstitute<T>()`.
 
 ## HttpClient support
 
@@ -69,22 +54,13 @@ var response = await service.GetUsersAsync();
 mocker.VerifyHttpGet("/users", requiredNumberOfCalls: 1);
 ```
 
-See [docs/HttpClient.md](docs/HttpClient.md) for full details.
+## Documentation
 
-## Source generators
+For more detailed documentation, including information about the built-in source generators that can automatically generate test boilerplate code, see the [docs folder](docs/).
 
-The package ships with source generators (ported from Moq.AutoMocker) that light up automatically:
-
-- **Constructor null-argument tests** — decorate a partial test class with `[ConstructorTests(TargetType = typeof(MyClass))]`
-  and unit tests asserting `ArgumentNullException` for each constructor parameter are generated for MSTest, NUnit, xUnit, or TUnit.
-- **`WithOptions<T>()`** — generated when `Microsoft.Extensions.Options` is referenced; wires up the options pattern services.
-- **`WithFakeLogging()`** — generated when `Microsoft.Extensions.Diagnostics.Testing` is referenced; resolves `ILogger`/`ILogger<T>`/`ILoggerFactory` with `FakeLogger`.
-- **`WithFakeTimeProvider()`** — generated when `Microsoft.Extensions.TimeProvider.Testing` is referenced.
-- **`WithKeyedService(...)`** — generated when `Microsoft.Extensions.DependencyInjection.Abstractions` 8+ is referenced.
-- **`WithMeterFactory()`** — generated when `System.Diagnostics.DiagnosticSource` 10+ is referenced.
-- **`WithApplicationInsights()`** — generated when `Microsoft.ApplicationInsights` is referenced.
-- **`WithHttpClientFactory()`** — generated when `Microsoft.Extensions.Http` is referenced; resolves `IHttpClientFactory` with a testable `HttpClient` cached per client name.
-
-Each generator can be disabled with an MSBuild property, e.g. `<EnableAutoMockerNSubstituteOptionsGenerator>false</EnableAutoMockerNSubstituteOptionsGenerator>`.
-
-See the [source generator docs](docs/SourceGenerators.md) for detailed usage, examples, and troubleshooting for each generator.
+- [Public API documentation](docs/README.md) - Concise reference with examples and overloads grouped by method
+- [AutoMocker](docs/AutoMocker.md)
+- [Resolvers and contexts](docs/Resolvers.md)
+- [Diagnostics and constructor tests](docs/Diagnostics.md)
+- [HttpClient support](docs/HttpClient.md) - Substitute HTTP dependencies with fluent setup and verification
+- [Source generators](docs/SourceGenerators.md) - Learn about automatic code generation for constructor tests, options configuration, logging, and more
