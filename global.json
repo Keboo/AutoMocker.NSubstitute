@@ -1,7 +1,8 @@
 {
     "sdk": {
       "version": "11.0.100",
-      "rollForward": "latestMinor"
+      "rollForward": "latestMinor",
+      "allowPrerelease": false
     },
     "test": {
       "runner": "Microsoft.Testing.Platform"

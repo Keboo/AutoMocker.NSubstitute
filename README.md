@@ -14,6 +14,15 @@ dotnet add package AutoMocker.NSubstitute
 
 The library types live in the `NSubstitute.AutoMock` namespace.
 
+### Compatibility
+
+The package targets .NET Standard 2.0 and supports NSubstitute 5.3.0 and 6.x.
+The bundled analyzers require Roslyn 5.3 or later, including compatible .NET 10 SDKs.
+Building this repository and running its tests requires the .NET 11 SDK; all test projects target `net11.0`.
+
+Dependency restore audits direct and transitive packages at every severity level and fails on known vulnerabilities
+or unavailable audit data. The centrally pinned dependencies must be updated together when their minimum versions change.
+
 ## Usage
 
 ```csharp
