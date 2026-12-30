@@ -16,7 +16,7 @@
     <Authors>Kevin Bost</Authors>
     <PackageDescription>An auto-mocking container that generates substitutes using NSubstitute</PackageDescription>
     <Copyright>Copyright Kevin Bost $([System.DateTime]::UtcNow.ToString("yyyy"))</Copyright>
-    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>NuGetIcon.png</PackageIcon>
     <PackageProjectUrl>https://github.com/Keboo/AutoMocker.NSubstitute</PackageProjectUrl>
     <Tags>nsubstitute;automocking;testing;TDD</Tags>
